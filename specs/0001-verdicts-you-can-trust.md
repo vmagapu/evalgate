@@ -2,6 +2,9 @@
 id = "0001"
 title = "evalgate v0.2: verdicts that separate a regression from noise"
 tier = "T3"
+approved_by = "vmagapu"
+approved_on = "2026-12-29"
+approved_hash = "e8d6b2ac78f21278"
 +++
 
 ## Intent

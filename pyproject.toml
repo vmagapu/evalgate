@@ -1,6 +1,6 @@
 [project]
 name = "evalgate"
-version = "0.1.0"
+version = "0.2.0"
 description = "A minimal eval harness for agents: pluggable judges, judge calibration against human labels, blinded A/B comparison, and a CI regression gate."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,6 +12,9 @@ dependencies = []
 [project.optional-dependencies]
 anthropic = ["anthropic>=0.40"]
 dev = ["pytest>=8"]
+
+[project.scripts]
+evalgate = "evalgate.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/vmagapu/evalgate"

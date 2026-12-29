@@ -14,6 +14,7 @@ from math import comb
 from typing import Callable
 
 from .cases import EvalCase
+from .judges import JudgeError
 
 # A comparator sees (case, first_output, second_output) and returns
 # "first", "second", or "tie". It never learns which agent produced which.
@@ -69,9 +70,12 @@ def compare(
         if b_first:
             flipped.append(case.id)
             verdict = comparator(case, out_b, out_a)
-            verdict = {"first": "second", "second": "first"}.get(verdict, verdict)
         else:
             verdict = comparator(case, out_a, out_b)
+        if verdict not in ("first", "second", "tie"):
+            raise JudgeError(f"case '{case.id}': comparator returned {verdict!r}, not first, second or tie")
+        if b_first:
+            verdict = {"first": "second", "second": "first"}.get(verdict, verdict)
 
         if verdict == "first":
             wins_a += 1

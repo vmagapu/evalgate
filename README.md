@@ -26,8 +26,8 @@ An agent can answer the same question differently each time. Run each case once,
 
 ```
 GATE CANNOT TELL
-  change in pass rate: -4.0% (95% interval -8.9% to +0.9%, 20 cases)
-  - the drop could be more or less than the 5% tolerance. The change is so close to the tolerance that more data is unlikely to settle it. Decide by hand.
+  change in pass rate: -3.0% (95% interval -7.6% to +1.6%, 20 cases)
+  - the drop could be more or less than the 5% tolerance. To settle it, use about 97 cases.
 ```
 
 | Exit code | Meaning |

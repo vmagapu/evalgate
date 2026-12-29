@@ -6,7 +6,11 @@ tier = "T3"
 
 ## Intent
 
-A team wants CI to stop a worse agent and let an equally good one through. Today each case runs once, so luck looks like change. In our [simulation](spikes/0001-repeated-runs.py), v0.1 blocks an unchanged agent in about 8 of 10 runs with 20 cases. After this change the gate runs each case several times and answers pass, fail or "cannot tell", with the evidence. It works from the command line.
+An AI agent can answer the same question differently each time. Say yours gets a refund question right 7 times in 10. On Monday it passes, and that becomes the baseline. On Tuesday nothing has changed, but this time it fails. evalgate v0.1 runs each case once, so it calls this a regression and blocks the merge.
+
+With 20 cases, that kind of bad luck blocks an unchanged agent about 8 times in 10 in our [simulation](spikes/0001-repeated-runs.py). People learn to ignore a gate like that.
+
+v0.2 runs each case several times and compares pass rates. It answers **pass** (not meaningfully worse), **fail** (worse) or **cannot tell** (too noisy to say), and shows the numbers behind the answer.
 
 ## Limits
 
@@ -16,8 +20,8 @@ A team wants CI to stop a worse agent and let an equally good one through. Today
 
 ## Assumptions
 
-- Defaults are 5 runs per case and a tolerance of 0.05, up from 0.02. The old tolerance needs about 400 cases to pass an unchanged agent.
-- The interval is a 95% t interval over the change in each case. In the simulation, a bootstrap was too narrow with 10 to 20 cases.
+- Defaults are 5 runs per case and a tolerance of 0.05, up from 0.02, which needs about 400 cases.
+- The interval is the range the true change probably lies in: a 95% t interval over the change in each case.
 - "Cannot tell" blocks by default, and a flag allows it.
 - Fewer than 10 cases is always "cannot tell".
 - The agent is a Python function, named as `module:function`. Settings are command flags, not a config file.
@@ -39,9 +43,8 @@ A team wants CI to stop a worse agent and let an equally good one through. Today
 
 ## Failure cases
 
-- **The gate says "cannot tell" too often, and people switch it off.** About half of unchanged agents get this with 50 cases and 5 runs. The message must say what to add. Undo with the flag.
+- **The gate says "cannot tell" too often, and people switch it off.** About half of unchanged agents get this with 50 cases and 5 runs. Undo with the flag.
 - **Five runs cost too much.** The run count is a flag, and replay makes judge changes free of agent calls.
-- **Someone records a bad baseline.** The baseline is a file in the repository, so it shows in review.
 - **Calibration takes work.** Even a perfect judge needs 29 examples that a person failed. Deterministic judges need none.
 
 ## Out of scope
